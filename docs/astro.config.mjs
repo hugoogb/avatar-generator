@@ -92,6 +92,16 @@ export default defineConfig({
                     attrs: { type: "application/ld+json" },
                     content: JSON.stringify(structuredData),
                 },
+                // Cookieless analytics. data-domains keeps previews and localhost out of the numbers.
+                {
+                    tag: "script",
+                    attrs: {
+                        defer: true,
+                        src: "https://analytics.hugoogb.dev/script.js",
+                        "data-website-id": "b9f366e9-fe51-4a01-9352-249fb3d0faec",
+                        "data-domains": "avatar-generator.hugoogb.dev",
+                    },
+                },
             ],
             social: {
                 github: "https://github.com/hugoogb/avatar-generator",
